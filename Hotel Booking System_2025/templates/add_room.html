@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto" style="max-width: 500px;">
+    <div class="card-header text-center">
+        Add New Room
+    </div>
+    <form method="POST">
+        <input type="text" name="photo" placeholder="Photo URL" required>
+        <select name="location" required>
+            <option value="" disabled selected>Select Location</option>
+            <option>Bangalore</option>
+            <option>Mysore</option>
+            <option>Madikeri</option>
+            <option>Hampi</option>
+            <option>Gokarna</option>
+            <option>Chikmagalur</option>
+        </select>
+        <select name="room_type" required>
+            <option value="" disabled selected>Select Room Type</option>
+            <option>Single</option>
+            <option>Double</option>
+            <option>Duplex</option>
+        </select>
+        <input type="number" name="price" placeholder="Price" required>
+        <input type="number" name="discount" placeholder="Discount (%)" value="0">
+        <input type="number" name="stars" placeholder="Stars (0-5)" min="0" max="5">
+        <button type="submit" class="btn btn-custom w-100">Add Room</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Room</h2>
+    <form method="POST">
+        <input type="text" name="photo" value="{{ room.photo }}" placeholder="Photo URL" class="form-control mb-2" required>
+        <input type="text" name="location" value="{{ room.location }}" placeholder="Location" class="form-control mb-2" required>
+        <input type="text" name="room_type" value="{{ room.room_type }}" placeholder="Room Type" class="form-control mb-2" required>
+        <input type="number" name="price" value="{{ room.price }}" placeholder="Price" class="form-control mb-2" required>
+        <input type="number" name="discount" value="{{ room.discount }}" placeholder="Discount" class="form-control mb-2" required>
+        <input type="number" name="stars" value="{{ room.stars }}" placeholder="Stars" class="form-control mb-3" required>
+        <button type="submit" class="btn btn-success w-100">Update Room</button>
+    </form>
+</div>
+{% endblock %}

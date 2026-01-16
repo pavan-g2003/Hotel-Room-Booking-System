@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card" style="max-width: 400px; width: 100%;">
+        <div class="card-header text-center">Admin Login</div>
+        <form method="POST" class="p-3">
+            <input type="text" name="username" placeholder="Username" class="form-control mb-2" required>
+            <input type="password" name="password" placeholder="Password" class="form-control mb-3" required>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <div class="text-center mb-3">
+            <small>Default Admin: <strong>admin</strong> / <strong>123</strong></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

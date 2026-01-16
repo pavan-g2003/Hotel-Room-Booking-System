@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-center mb-4 text-success">
+        Available {{ room_type if room_type else '' }} Rooms in {{ location if location else 'All Locations' }}
+    </h2>
+
+    {% if rooms %}
+    <div class="row g-4 justify-content-center">
+        {% for room in rooms %}
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="{{ room.photo }}" class="card-img-top" alt="{{ room.room_type }}">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-dark">{{ room.room_type }} Room</h5>
+                    <p class="card-text text-muted mb-1">📍 <strong>Location:</strong> {{ room.location }}</p>
+                    <p class="card-text text-muted mb-1">💰 <strong>Price:</strong> ₹{{ room.price }}</p>
+                    {% if room.discount > 0 %}
+                    <p class="card-text text-success">Discount: ₹{{ room.discount }}</p>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between mt-3">
+                        {% if session.get('user_id') %}
+                        <form action="{{ url_for('book_room', room_id=room.id) }}" method="POST">
+                            <button type="submit" class="btn btn-success btn-sm">📘 Book Now</button>
+                        </form>
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-success btn-sm">📘 Book Now</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center mt-5">
+        <h4 class="text-danger">No rooms found for the selected location or type!</h4>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

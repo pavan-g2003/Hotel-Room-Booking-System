@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto mt-5" style="max-width: 450px;">
+    <div class="card-header text-center">Sign Up</div>
+    <form method="POST" class="p-3">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="mobile" placeholder="Mobile Number" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <button type="submit" class="btn btn-custom w-100">Register</button>
+    </form>
+    <div class="text-center mt-3">
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>
+    </div>
+</div>
+{% endblock %}

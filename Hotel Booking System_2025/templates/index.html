@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Inline CSS just for this page (you can move to your CSS file) -->
+<style>
+/* Hero background */
+.hero-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 70vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 0.5rem;
+}
+
+/* Overlay (covers hero to improve contrast) */
+.hero-bg .hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.45);
+    border-radius: 0.5rem;
+}
+
+/* Ensure card images keep same height and cover */
+.card.room-box img.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+/* Make sure the container inside hero is above overlay */
+.hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+/* Small responsive tweak */
+@media (max-width: 768px) {
+    .card.room-box img.card-img-top { height: 160px; }
+}
+</style>
+
+<!-- 🌅 HERO SECTION with background (class uses image via url_for) -->
+<div class="hero p-5 rounded shadow-sm text-light hero-bg"
+     style="background-image: url('{{ url_for('static', filename='images/home.avif') }}');">
+
+    <!-- Overlay for contrast -->
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-inner bg-dark bg-opacity-50 p-4 p-md-5 rounded-4">
+        <h1 class="text-center mb-3 fw-bold text-white">Welcome!</h1>
+        <p class="text-center mb-4 text-light fs-5">Easily reserve your favorite rooms online.</p>
+
+        <!-- 🔍 Search Bar Section -->
+        <form action="{{ url_for('search_rooms') }}" method="POST" class="row g-3 justify-content-center text-start">
+
+            <div class="col-md-3">
+                <label for="location" class="form-label fw-semibold text-white">Location</label>
+                <select class="form-select" id="location" name="location" required>
+                    <option value="" selected disabled>Select City</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Mysore">Mysore</option>
+                    <option value="Madikeri">Madikeri</option>
+                    <option value="Hampi">Hampi</option>
+                    <option value="Gokarna">Gokarna</option>
+                    <option value="Chikmagalur">Chikmagalur</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label for="room_type" class="form-label fw-semibold text-white">Room Type</label>
+                <select class="form-select" id="room_type" name="room_type" required>
+                    <option value="" selected disabled>Select Type</option>
+                    <option value="Single">Single</option>
+                    <option value="Double">Double</option>
+                    <option value="Duplex">Duplex</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label for="checkin" class="form-label fw-semibold text-white">Check-In</label>
+                <input type="date" class="form-control" id="checkin" name="check_in" required>
+            </div>
+
+            <div class="col-md-2">
+                <label for="checkout" class="form-label fw-semibold text-white">Check-Out</label>
+                <input type="date" class="form-control" id="checkout" name="check_out" required>
+            </div>
+
+            <div class="col-md-1">
+                <label for="guests" class="form-label fw-semibold text-white">Guests</label>
+                <input type="number" class="form-control" id="guests" name="guests" min="1" value="1" required>
+            </div>
+
+            <div class="col-md-1">
+                <label for="rooms" class="form-label fw-semibold text-white">Rooms</label>
+                <input type="number" class="form-control" id="rooms" name="num_rooms" min="1" value="1" required>
+            </div>
+
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-success px-5 py-2 fw-semibold shadow-sm">Search Rooms</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 🛏️ ROOM TYPES -->
+<section class="room-types py-5">
+    <div class="container text-center">
+        <h2 class="mb-4 fw-bold text-dark">Explore Our Room Types</h2>
+        <div class="row justify-content-center g-4">
+
+            <!-- Single Room -->
+            <div class="col-md-3">
+                <form action="{{ url_for('search_rooms') }}" method="POST">
+                    <input type="hidden" name="room_type" value="Single">
+                    <input type="hidden" name="location" value="">
+                    <div class="card room-box shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/single.jpg') }}" class="card-img-top" alt="Single Room">
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Single Room</h5>
+                            <p class="card-text text-muted">Perfect for solo travelers. Comfortable and affordable.</p>
+                            <button type="submit" class="btn btn-outline-success w-100">View Available</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Double Room -->
+            <div class="col-md-3">
+                <form action="{{ url_for('search_rooms') }}" method="POST">
+                    <input type="hidden" name="room_type" value="Double">
+                    <input type="hidden" name="location" value="">
+                    <div class="card room-box shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/double.jpg') }}" class="card-img-top" alt="Double Room">
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Double Room</h5>
+                            <p class="card-text text-muted">Spacious and ideal for couples or friends.</p>
+                            <button type="submit" class="btn btn-outline-success w-100">View Available</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Duplex Room -->
+            <div class="col-md-3">
+                <form action="{{ url_for('search_rooms') }}" method="POST">
+                    <input type="hidden" name="room_type" value="Duplex">
+                    <input type="hidden" name="location" value="">
+                    <div class="card room-box shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/duplex.jpg') }}" class="card-img-top" alt="Duplex Room">
+                        <div class="card-body">
+                            <h5 class="card-title fw-semibold">Duplex Room</h5>
+                            <p class="card-text text-muted">Luxury duplex for families, groups or friends.</p>
+                            <button type="submit" class="btn btn-outline-success w-100">View Available</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 🏙️ LOCATIONS -->
+<section class="locations py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-4 fw-bold text-dark">Search by Location</h2>
+
+        <!-- Row 1 -->
+        <div class="row justify-content-center g-4">
+            {% for city, image, desc in [
+                ('Bangalore', 'images/benglore.jpg', 'Modern stays in the Silicon Valley of India.'),
+                ('Mysore', 'images/mysore.jpg', 'Elegant rooms near royal heritage sites.'),
+                ('Madikeri', 'images/madikeri1.jpg', 'Cozy stays amidst the misty Coorg hills.')
+            ] %}
+            <div class="col-md-3">
+                <div class="card room-box shadow-sm border-0">
+                    <img src="{{ url_for('static', filename=image) }}" class="card-img-top" alt="{{ city }}">
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold">{{ city }}</h5>
+                        <p class="card-text text-muted">{{ desc }}</p>
+                        <form action="{{ url_for('search_rooms') }}" method="POST">
+                            <input type="hidden" name="location" value="{{ city }}">
+                            <button type="submit" class="btn btn-outline-success w-100">View Rooms</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Row 2 -->
+        <div class="row justify-content-center g-4 mt-4">
+            {% for city, image, desc in [
+                ('Hampi', 'images/hampi.jpg', 'Stay near ancient ruins and scenic landscapes.'),
+                ('Gokarna', 'images/gokarna.jpg', 'Beachside relaxation with serene views.'),
+                ('Chikmagalur', 'images/chikmagalur.jpg', 'Experience peace among lush coffee estates.')
+            ] %}
+            <div class="col-md-3">
+                <div class="card room-box shadow-sm border-0">
+                    <img src="{{ url_for('static', filename=image) }}" class="card-img-top" alt="{{ city }}">
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold">{{ city }}</h5>
+                        <p class="card-text text-muted">{{ desc }}</p>
+                        <form action="{{ url_for('search_rooms') }}" method="POST">
+                            <input type="hidden" name="location" value="{{ city }}">
+                            <button type="submit" class="btn btn-outline-success w-100">View Rooms</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- 🌐 FOOTER -->
+<footer class="custom-footer text-light mt-5">
+  <div class="footer-main py-5">
+    <div class="container-fluid px-5">
+      <div class="row text-center text-md-start">
+
+        <!-- Diamond Jubilee -->
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold text-uppercase">Diamond Jubilee</h5>
+          <p class="small">Thank You So Much Guys For Your Valuable Time</p>
+          <div class="d-flex justify-content-center justify-content-md-start gap-3 mt-3">
+            <a href="#" class="text-light"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold text-uppercase">Contact Info</h5>
+          <p class="mb-1"><i class="fas fa-phone me-2"></i> +910-8599-7779</p>
+          <p class="mb-1"><i class="fas fa-phone me-2"></i> +656-805-4440</p>
+          <p class="mb-1"><i class="fas fa-envelope me-2"></i> tallytech09@gmail.com</p>
+          <p><i class="fas fa-map-marker-alt me-2"></i> Laskow, East Street - 412</p>
+        </div>
+
+        <!-- Explore -->
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold text-uppercase">Explore</h5>
+          <ul class="list-unstyled small">
+            <li><a href="#" class="text-light text-decoration-none d-block mb-1">Home</a></li>
+            <li><a href="#" class="text-light text-decoration-none d-block mb-1">About Us</a></li>
+            <li><a href="#" class="text-light text-decoration-none d-block mb-1">Services</a></li>
+            <li><a href="#" class="text-light text-decoration-none d-block mb-1">Rooms</a></li>
+            <li><a href="#" class="text-light text-decoration-none d-block">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Subscribe -->
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold text-uppercase">Subscribe Us</h5>
+          <p class="small">Subscribe For The Latest Updates</p>
+          <form>
+            <div class="input-group mt-2">
+              <input type="email" class="form-control rounded-start" placeholder="Enter your Email" required>
+              <button class="btn btn-success rounded-end" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+  <div class="footer-bottom text-center py-3 border-top border-secondary">
+    <p class="mb-1 small">© 2025 Hotel Booking System. All Rights Reserved.</p>
+    <p class="text-muted mb-0 small">Made With <i class="fas fa-heart text-danger"></i> by <strong>TallyTech</strong></p>
+  </div>
+</footer>
+
+<!-- ✅ Add this style below or in your CSS file -->
+<style>
+.custom-footer {
+  background-color: #1b1e21;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.custom-footer .footer-main {
+  background-color: #1b1e21;
+}
+.custom-footer .footer-bottom {
+  background-color: #121416;
+}
+.custom-footer a:hover {
+  color: #28a745;
+}
+</style>
+
+</section>
+
+{% endblock %}

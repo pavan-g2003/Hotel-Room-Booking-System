@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">📘 All Bookings</h2>
+    <div class="d-flex flex-wrap gap-3">
+        {% for booking in bookings %}
+        <div class="card p-3" style="width: 300px;">
+            <img src="{{ booking.room.photo }}" class="card-img-top mb-2" alt="Room Photo">
+            <p><strong>User:</strong> {{ booking.user.username }}</p>
+            <p><strong>Room:</strong> {{ booking.room.location }} — {{ booking.room.room_type }}</p>
+            <p><strong>Price:</strong> ₹{{ booking.room.price }}</p>
+            <p><strong>Status:</strong> {{ booking.status }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

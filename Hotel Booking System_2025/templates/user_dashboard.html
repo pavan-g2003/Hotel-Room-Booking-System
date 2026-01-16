@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-2 bg-dark sidebar vh-100">
+            <div class="pt-3">
+                <h4 class="text-white text-center mb-4">User Panel</h4>
+                <ul class="nav flex-column">
+                    <li><a class="nav-link text-white" href="{{ url_for('user_dashboard', section='home') }}">🏠 Home</a></li>
+                    <li><a class="nav-link text-white" href="{{ url_for('user_dashboard', section='cart') }}">🛒 Cart Items</a></li>
+                    <li><a class="nav-link text-white" href="{{ url_for('user_dashboard', section='bookings') }}">📘 Booked Rooms</a></li>
+                    <li><a class="nav-link text-white" href="{{ url_for('user_dashboard', section='account') }}">👤 Account Details</a></li>
+                    <li class="mt-4">
+                        <a href="{{ url_for('logout') }}" class="btn btn-danger w-100">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-10 px-md-4">
+            <div class="pt-3 pb-2 mb-3 border-bottom d-flex justify-content-between align-items-center">
+                <h2>Welcome, {{ user.username }}</h2>
+            </div>
+
+            {% if section == 'home' %}
+            <h3>Available Rooms</h3>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+                {% for room in rooms %}
+                <div class="card p-3" style="width: 300px;">
+                    <img src="{{ room.photo }}" class="card-img-top mb-2" alt="Room Photo">
+                    <p><strong>Location:</strong> {{ room.location }}</p>
+                    <p><strong>Type:</strong> {{ room.room_type }}</p>
+                    <p><strong>Price:</strong> ₹{{ room.price }}</p>
+                    <p><strong>Discount:</strong> {{ room.discount }}%</p>
+                    <p><strong>Stars:</strong> {{ room.stars }}</p>
+                    <form method="post" action="{{ url_for('add_to_cart', room_id=room.id) }}">
+                        <button type="submit" class="btn btn-primary w-100 mb-2">Add to Cart</button>
+                    </form>
+                    <form method="post" action="{{ url_for('book_room', room_id=room.id) }}">
+                        <button type="submit" class="btn btn-success w-100">Book Now</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% elif section == 'cart' %}
+            <h3>🛒 Cart Items</h3>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+                {% if cart_items %}
+                    {% for item in cart_items %}
+                    <div class="card p-3" style="width: 280px;">
+                        <img src="{{ item.room.photo }}" class="card-img-top mb-2" alt="Room Photo">
+                        <p><strong>Room:</strong> {{ item.room.location }} — {{ item.room.room_type }}</p>
+                        <p><strong>Price:</strong> ₹{{ item.room.price }}</p>
+                        <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No items in cart.</p>
+                {% endif %}
+            </div>
+
+            {% elif section == 'bookings' %}
+            <h3>📘 Booked Rooms</h3>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+                {% if bookings %}
+                    {% for booking in bookings %}
+                    <div class="card p-3" style="width: 280px;">
+                        <img src="{{ booking.room.photo }}" class="card-img-top mb-2" alt="Room Photo">
+                        <p><strong>Room:</strong> {{ booking.room.location }} — {{ booking.room.room_type }}</p>
+                        <p><strong>Price:</strong> ₹{{ booking.room.price }}</p>
+                        <p><strong>Status:</strong> {{ booking.status }}</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No bookings yet.</p>
+                {% endif %}
+            </div>
+
+            {% elif section == 'account' %}
+            <h3>👤 Account Details</h3>
+            <div class="card p-3 mb-5" style="max-width: 400px;">
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Mobile:</strong> {{ user.mobile }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Location:</strong> {{ user.location }}</p>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</div>
+{% endblock %}
